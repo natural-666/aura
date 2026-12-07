@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>工具 · Aura</title>
+<meta name="description" content="Aura 在线工具箱：JSON 格式化、Base64、URL 编解码、哈希、JWT、时间戳、进制、颜色、正则、Diff、UUID、密码生成。" />
+<link rel="stylesheet" href="assets/style.css" />
+<script>
+  // 首屏前应用主题，避免闪烁
+  (function () {
+    try {
+      var q = (location.search.match(/[?&]theme=(light|dark)/) || [])[1];
+      if (q) localStorage.setItem("gb_theme", q);
+      if (localStorage.getItem("gb_theme") === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in" id="topbarIn">
+    <a class="logo" href="index.html">
+      <span class="logo-mark">~/</span>
+      <span>Aura</span>
+    </a>
+    <nav class="nav-main">
+      <a href="index.html">首页</a>
+      <a href="latest.html">文章</a>
+      <a href="projects.html">项目</a>
+      <a href="tools.html" class="active">工具</a>
+      <a href="about.html">关于</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="展开导航">☰</button>
+    <div class="search">
+      <span class="ico">⌕</span>
+      <input type="search" id="q" placeholder="搜索文章…" aria-label="搜索" />
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深色 / 浅色主题" title="切换深色 / 浅色主题">
+      <svg class="ic-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z"></path>
+      </svg>
+      <svg class="ic-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4.1"></circle>
+        <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="shell">
+  <div class="crumb">
+    <a href="index.html">Aura</a>
+    <span class="sep">/</span>
+    <span>工具</span>
+    <span class="sep">·</span>
+    <span class="mono" id="clock">--:--:--</span>
+  </div>
+
+  <!-- 工具宫格 -->
+  <div id="toolHome">
+    <div class="page-head">
+      <h1>工具箱 <span class="en">Toolbox</span></h1>
+      <p>15 个纯前端小工具，计算全在本地完成，代码与文本不会上传到任何服务器。</p>
+    </div>
+
+    <div class="tool-bar">
+      <div class="tsearch" style="flex:1 1 260px">
+        <span class="ico">⌕</span>
+        <input type="search" id="toolSearch" placeholder="搜索工具，比如 JSON、颜色、正则、C" aria-label="搜索工具" />
+      </div>
+      <div class="chips tg-chips" id="toolCats">
+        <button class="on" data-cat="all">全部</button>
+        <button data-cat="encode">编码</button>
+        <button data-cat="convert">转换</button>
+        <button data-cat="text">文本</button>
+        <button data-cat="gen">生成</button>
+        <button data-cat="code">代码</button>
+      </div>
+    </div>
+
+    <div class="tool-grid" id="toolGrid">
+        <button class="tool-card" data-tool="json" data-cat="encode" data-name="JSON 格式化" data-desc="格式化、压缩、校验 JSON，定位到出错位置。" data-tone="cyan">
+          <span class="tc-ico">{}</span>
+          <span class="tc-name">JSON 格式化</span>
+          <span class="tc-desc">格式化、压缩、校验 JSON，定位到出错位置。</span>
+        </button>
+        <button class="tool-card" data-tool="b64" data-cat="encode" data-name="Base64 编解码" data-desc="UTF-8 安全的 Base64 编码与解码，支持中文与 emoji。" data-tone="blue">
+          <span class="tc-ico">64</span>
+          <span class="tc-name">Base64 编解码</span>
+          <span class="tc-desc">UTF-8 安全的 Base64 编码与解码，支持中文与 emoji。</span>
+        </button>
+        <button class="tool-card" data-tool="url" data-cat="encode" data-name="URL 编解码" data-desc="encodeURIComponent / decodeURIComponent 双向转换。" data-tone="violet">
+          <span class="tc-ico">%</span>
+          <span class="tc-name">URL 编解码</span>
+          <span class="tc-desc">encodeURIComponent / decodeURIComponent 双向转换。</span>
+        </button>
+        <button class="tool-card" data-tool="hash" data-cat="encode" data-name="哈希计算" data-desc="计算 SHA-1 / SHA-256 / SHA-512 摘要，十六进制输出。" data-tone="amber">
+          <span class="tc-ico">#</span>
+          <span class="tc-name">哈希计算</span>
+          <span class="tc-desc">计算 SHA-1 / SHA-256 / SHA-512 摘要，十六进制输出。</span>
+        </button>
+        <button class="tool-card" data-tool="jwt" data-cat="encode" data-name="JWT 解析" data-desc="解出 Header 与 Payload，并检查签发与过期时间。" data-tone="cyan">
+          <span class="tc-ico">🔑</span>
+          <span class="tc-name">JWT 解析</span>
+          <span class="tc-desc">解出 Header 与 Payload，并检查签发与过期时间。</span>
+        </button>
+        <button class="tool-card" data-tool="ts" data-cat="convert" data-name="时间戳转换" data-desc="秒 / 毫秒时间戳与本地时间、UTC、ISO 互转。" data-tone="blue">
+          <span class="tc-ico">⏱</span>
+          <span class="tc-name">时间戳转换</span>
+          <span class="tc-desc">秒 / 毫秒时间戳与本地时间、UTC、ISO 互转。</span>
+        </button>
+        <button class="tool-card" data-tool="base" data-cat="convert" data-name="进制转换" data-desc="二进制、八进制、十进制、十六进制互转，支持大整数。" data-tone="violet">
+          <span class="tc-ico">0x</span>
+          <span class="tc-name">进制转换</span>
+          <span class="tc-desc">二进制、八进制、十进制、十六进制互转，支持大整数。</span>
+        </button>
+        <button class="tool-card" data-tool="color" data-cat="convert" data-name="颜色转换" data-desc="HEX / RGB / HSL 互转，附带预览与亮度。" data-tone="amber">
+          <span class="tc-ico">🎨</span>
+          <span class="tc-name">颜色转换</span>
+          <span class="tc-desc">HEX / RGB / HSL 互转，附带预览与亮度。</span>
+        </button>
+        <button class="tool-card" data-tool="naming" data-cat="convert" data-name="命名风格" data-desc="camelCase / snake_case / kebab-case / CONSTANT_CASE 互换。" data-tone="cyan">
+          <span class="tc-ico">Aa</span>
+          <span class="tc-name">命名风格</span>
+          <span class="tc-desc">camelCase / snake_case / kebab-case / CONSTANT_CASE 互换。</span>
+        </button>
+        <button class="tool-card" data-tool="regex" data-cat="text" data-name="正则测试" data-desc="实时高亮匹配结果，列出每个匹配的位置与分组。" data-tone="blue">
+          <span class="tc-ico">.*</span>
+          <span class="tc-name">正则测试</span>
+          <span class="tc-desc">实时高亮匹配结果，列出每个匹配的位置与分组。</span>
+        </button>
+        <button class="tool-card" data-tool="diff" data-cat="text" data-name="文本对比" data-desc="按行比较两段文本，标出新增、删除与相同行。" data-tone="violet">
+          <span class="tc-ico">±</span>
+          <span class="tc-name">文本对比</span>
+          <span class="tc-desc">按行比较两段文本，标出新增、删除与相同行。</span>
+        </button>
+        <button class="tool-card" data-tool="text" data-cat="text" data-name="文本统计" data-desc="字符、单词、行数、UTF-8 字节数与预计阅读时间。" data-tone="amber">
+          <span class="tc-ico">¶</span>
+          <span class="tc-name">文本统计</span>
+          <span class="tc-desc">字符、单词、行数、UTF-8 字节数与预计阅读时间。</span>
+        </button>
+        <button class="tool-card" data-tool="uuid" data-cat="gen" data-name="UUID 生成" data-desc="生成符合 RFC 4122 的 v4 随机 UUID。" data-tone="cyan">
+          <span class="tc-ico">🆔</span>
+          <span class="tc-name">UUID 生成</span>
+          <span class="tc-desc">生成符合 RFC 4122 的 v4 随机 UUID。</span>
+        </button>
+        <button class="tool-card" data-tool="pwd" data-cat="gen" data-name="密码生成" data-desc="按长度与字符集生成高强度随机密码。" data-tone="blue">
+          <span class="tc-ico">***</span>
+          <span class="tc-name">密码生成</span>
+          <span class="tc-desc">按长度与字符集生成高强度随机密码。</span>
+        </button>
+        <button class="tool-card" data-tool="crun" data-cat="code" data-name="在线 C 编译器" data-desc="内置 MiniC 引擎，写完直接跑，支持循环、递归、数组与 printf。" data-tone="cyan">
+          <span class="tc-ico">C</span>
+          <span class="tc-name">在线 C 编译器</span>
+          <span class="tc-desc">内置 MiniC 引擎，写完直接跑，支持循环、递归、数组与 printf。</span>
+        </button>
+    </div>
+
+    <div class="feed-empty" id="toolEmpty">没有匹配的工具，换个关键词试试。</div>
+  </div>
+
+  <!-- 单个工具 -->
+  <div id="toolView" hidden>
+    <div class="tool-view-head">
+      <button class="back-link" id="toolBack">← 全部工具</button>
+      <div class="tv-title">
+        <h1 id="toolName">JSON 格式化</h1>
+        <p id="toolDesc"></p>
+      </div>
+    </div>
+
+    <div id="toolPanels">
+<section class="tool-panel" id="tp-json">
+        <div class="panel">
+          <label class="field"><span>输入 JSON</span>
+            <textarea class="tin" id="json-in" spellcheck="false" placeholder='{"name":"aura","tags":["kernel","usb"],"ok":true}'></textarea>
+          </label>
+          <div class="row">
+            <div class="seg" id="json-indent">
+              <button class="on" data-indent="2">2 空格</button>
+              <button data-indent="4">4 空格</button>
+              <button data-indent="tab">Tab</button>
+            </div>
+            <button class="btn solid" id="json-format">格式化</button>
+            <button class="btn" id="json-minify">压缩</button>
+            <button class="btn" data-copy="json-out">复制结果</button>
+            <button class="btn" id="json-clear">清空</button>
+          </div>
+          <pre class="out" id="json-out" style="margin-top:12px">结果会显示在这里</pre>
+        </div>
+      </section>
+
+<section class="tool-panel" id="tp-b64">
+        <div class="panel">
+          <label class="field"><span>文本 / Base64</span>
+            <textarea class="tin" id="b64-in" spellcheck="false" placeholder="你好，Aura"></textarea>
+          </label>
+          <div class="row">
+            <button class="btn solid" id="b64-enc">编码 → Base64</button>
+            <button class="btn" id="b64-dec">Base64 → 解码</button>
+            <button class="btn" data-copy="b64-out">复制结果</button>
+            <button class="btn" id="b64-clear">清空</button>
+          </div>
+          <pre class="out" id="b64-out" style="margin-top:12px">结果会显示在这里</pre>
+          <div class="hint">按 UTF-8 字节编码，中文与 emoji 都不会乱码。</div>
+        </div>
+      </section>
+
+<section class="tool-panel" id="tp-url">
+        <div class="panel">
+          <label class="field"><span>文本 / URL</span>
+            <textarea class="tin" id="url-in" spellcheck="false" style="min-height:110px" placeholder="https://aura.dev/search?q=内核 & 驱动"></textarea>
+          </label>
+          <div class="row">
+            <button class="btn solid" id="url-enc">编码</button>
+            <button class="btn" id="url-dec">解码</button>
+            <button class="btn" id="url-enc-all">整条 URL 编码</button>
+            <button class="btn" data-copy="url-out">复制结果</button>
+          </div>
+          <pre class="out" id="url-out" style="margin-top:12px">结果会显示在这里</pre>
+          <div class="hint">「编码」只处理参数值；「整条 URL 编码」会连 : / ? &amp; 一起转义。</div>
+        </div>
+      </section>
+
+<section class="tool-panel" id="tp-hash">
+        <div class="panel">
+          <label class="field"><span>待计算文本</span>
+            <textarea class="tin" id="hash-in" spellcheck="false" style="min-height:96px" placeholder="hello aura"></textarea>
+          </label>
+          <div class="row">
+            <button class="btn solid" id="hash-run">计算摘要</button>
+            <button class="btn" id="hash-clear">清空</button>
+          </div>
+          <table class="kv" style="margin-top:12px">
+            <tr><td>SHA-1</td><td id="hash-sha1">-</td></tr>
+            <tr><td>SHA-256</td><td id="hash-sha256">-</td></tr>
+            <tr><td>SHA-512</td><td id="hash-sha512">-</td></tr>
+          </table>
+          <div class="hint">使用浏览器 Web Crypto，需要在 http/https 或 localhost 下打开。</div>
+        </div>
+      </section>
+
+<section class="tool-panel" id="tp-jwt">
+        <div class="panel">
+          <label class="field"><span>JWT</span>
+            <textarea class="tin" id="jwt-in" spellcheck="false" style="min-height:96px" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjMiLCJleHAiOjE3OTk5OTk5OTl9.signature"></textarea>
+          </label>
+          <div class="row">
+            <button class="btn solid" id="jwt-run">解析</button>
+            <button class="btn" id="jwt-clear">清空</button>
+          </div>
+          <pre class="out" id="jwt-out" style="margin-top:12px">Header 与 Payload 会显示在这里</pre>
+          <div class="hint">只做解码展示，不校验签名。</div>
+        </div>
+      </section>
+
+<section class="tool-panel" id="tp-ts">
+        <div class="panel">
+          <div class="row">
+            <input class="tin" id="ts-in" placeholder="1717660800 / 1717660800000 / 2026-12-07 12:00:00" style="flex:1 1 280px" />
+            <button class="btn solid" id="ts-run">转换</button>
+            <button class="btn" id="ts-now">现在</button>
+          </div>
+          <table class="kv" style="margin-top:12px">
+            <tr><td>Unix 秒</td><td id="ts-sec">-</td></tr>
+            <tr><td>Unix 毫秒</td><td id="ts-ms">-</td></tr>
+            <tr><td>本地时间</td><td id="ts-local">-</td></tr>
+            <tr><td>UTC</td><td id="ts-utc">-</td></tr>
+            <tr><td>ISO 8601</td><td id="ts-iso">-</td></tr>
+            <tr><td>相对现在</td><td id="ts-rel">-</td></tr>
+          </table>
+          <div class="hint">纯数字按长度判断：10 位为秒，13 位为毫秒；其它按日期字符串解析。</div>
+        </div>
+      </section>
+
+<section class="tool-panel" id="tp-base">
+        <div class="panel">
+          <div class="row">
+            <input class="tin" id="base-in" value="255" style="flex:1 1 220px" />
+            <div class="seg" id="base-from">
+              <button class="on" data-base="10">10</button>
+              <button data-base="2">2</button>
+              <button data-base="8">8</button>
+              <button data-base="16">16</button>
+            </div>
+            <button class="btn solid" id="base-run">转换</button>
+          </div>
+          <div class="mini-grid" style="margin-top:12px">
+            <div class="mini"><span>二进制 BIN</span><b id="base-o2">-</b></div>
+            <div class="mini"><span>八进制 OCT</span><b id="base-o8">-</b></div>
+            <div class="mini"><span>十进制 DEC</span><b id="base-o10">-</b></div>
+            <div class="mini"><span>十六进制 HEX</span><b id="base-o16">-</b></div>
+          </div>
+          <div class="hint">使用 BigInt 解析，不受 2^53 精度限制。允许前缀 0x / 0b / 0o。</div>
+        </div>
+      </section>
+
+<section class="tool-panel" id="tp-color">
+        <div class="panel">
+          <div class="row">
+            <input class="tin" id="color-in" value="#35e6d0" style="flex:1 1 220px" />
+            <button class="btn solid" id="color-run">转换</button>
+          </div>
+          <div class="row" style="margin-top:12px; align-items:stretch; flex-wrap:nowrap; gap:14px">
+            <div class="swatch" id="color-prev" style="flex:0 0 132px"></div>
+            <table class="kv" style="flex:1; min-width:0">
+              <tr><td>HEX</td><td id="color-hex">#35e6d0</td></tr>
+              <tr><td>RGB</td><td id="color-rgb">rgb(53, 230, 208)</td></tr>
+              <tr><td>HSL</td><td id="color-hsl">hsl(173, 78%, 55%)</td></tr>
+              <tr><td>亮度</td><td id="color-lum">-</td></tr>
+            </table>
+          </div>
+          <div class="hint">支持 #rgb、#rrggbb、rgb(53, 230, 208) 三种写法。</div>
+        </div>
+      </section>
+
+<section class="tool-panel" id="tp-naming">
+        <div class="panel">
+          <div class="row">
+            <input class="tin" id="naming-in" value="user profile id" style="flex:1 1 260px" />
+            <button class="btn solid" id="naming-run">转换</button>
+          </div>
+          <table class="kv" style="margin-top:12px">
+            <tr><td>camelCase</td><td id="nm-camel">-</td></tr>
+            <tr><td>PascalCase</td><td id="nm-pascal">-</td></tr>
+            <tr><td>snake_case</td><td id="nm-snake">-</td></tr>
+            <tr><td>kebab-case</td><td id="nm-kebab">-</td></tr>
+            <tr><td>CONSTANT</td><td id="nm-const">-</td></tr>
+            <tr><td>Title Case</td><td id="nm-title">-</td></tr>
+          </table>
+          <div class="hint">自动识别空格、下划线、中划线、点号与驼峰分界。</div>
+        </div>
+      </section>
+
+<section class="tool-panel" id="tp-regex">
+        <div class="panel">
+          <div class="row">
+            <input class="tin" id="re-pat" placeholder="\b\w+@\w+\.\w+\b" style="flex:1 1 260px" />
+            <input class="tin" id="re-flags" value="g" style="flex:0 0 96px" aria-label="flags" />
+          </div>
+          <label class="field" style="margin-top:10px"><span>测试文本</span>
+            <textarea class="tin" id="re-text" spellcheck="false" style="min-height:110px">联系 admin@aura.dev 或 root@localhost，也可以访问 https://aura.dev</textarea>
+          </label>
+          <div class="row">
+            <button class="btn solid" id="re-run">匹配</button>
+            <span class="hint" id="re-count" style="margin:0">-</span>
+          </div>
+          <pre class="out" id="re-hl" style="margin-top:12px"></pre>
+          <ul class="match-list" id="re-list"></ul>
+        </div>
+      </section>
+
+<section class="tool-panel" id="tp-diff">
+        <div class="panel">
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px">
+            <label class="field"><span>原文 A</span>
+              <textarea class="tin" id="diff-a" spellcheck="false" style="min-height:118px">line one
+keep this
+old line
+tail</textarea>
+            </label>
+            <label class="field"><span>新文 B</span>
+              <textarea class="tin" id="diff-b" spellcheck="false" style="min-height:118px">line one
+keep this
+new line
+tail
+added</textarea>
+            </label>
+          </div>
+          <div class="row">
+            <button class="btn solid" id="diff-run">比较</button>
+            <button class="btn" id="diff-swap">交换 A / B</button>
+          </div>
+          <div class="diff-box" id="diff-out" style="margin-top:12px"></div>
+        </div>
+      </section>
+
+<section class="tool-panel" id="tp-text">
+        <div class="panel">
+          <label class="field"><span>文本</span>
+            <textarea class="tin" id="text-in" spellcheck="false" style="min-height:140px">Aura：从内核到硬件，把每一层都拆开看过。
+Build. Break. Learn.</textarea>
+          </label>
+          <div class="mini-grid">
+            <div class="mini"><span>字符数</span><b id="tx-chars">-</b></div>
+            <div class="mini"><span>不含空白</span><b id="tx-nospace">-</b></div>
+            <div class="mini"><span>单词数</span><b id="tx-words">-</b></div>
+            <div class="mini"><span>行数</span><b id="tx-lines">-</b></div>
+            <div class="mini"><span>UTF-8 字节</span><b id="tx-bytes">-</b></div>
+            <div class="mini"><span>阅读时间</span><b id="tx-read">-</b></div>
+          </div>
+          <div class="hint">中文按字计，英文按空格分词；阅读时间按每分钟 400 字估算。</div>
+        </div>
+      </section>
+
+<section class="tool-panel" id="tp-uuid">
+        <div class="panel">
+          <div class="row">
+            <button class="btn solid" id="uuid-one">生成 1 个</button>
+            <button class="btn" id="uuid-ten">生成 10 个</button>
+            <button class="btn" data-copy="uuid-out">复制</button>
+          </div>
+          <pre class="out" id="uuid-out" style="margin-top:12px">-</pre>
+          <div class="hint">v4 随机 UUID，使用 crypto.randomUUID（不支持时自动降级）。</div>
+        </div>
+      </section>
+
+<section class="tool-panel" id="tp-pwd">
+        <div class="panel">
+          <div class="row" style="gap:10px">
+            <span class="hint" style="margin:0">长度</span>
+            <input type="range" id="pwd-len" min="8" max="48" value="18" style="flex:1 1 180px; accent-color: var(--cyan)" />
+            <b class="mono" id="pwd-len-val">18</b>
+          </div>
+          <div class="row" style="margin-top:10px; gap:14px; font-size:12.5px; color:var(--text-2)">
+            <label><input type="checkbox" id="pwd-lower" checked /> 小写</label>
+            <label><input type="checkbox" id="pwd-upper" checked /> 大写</label>
+            <label><input type="checkbox" id="pwd-digit" checked /> 数字</label>
+            <label><input type="checkbox" id="pwd-symbol" checked /> 符号</label>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn solid" id="pwd-run">生成密码</button>
+            <button class="btn" data-copy="pwd-out">复制</button>
+          </div>
+          <pre class="out" id="pwd-out" style="margin-top:12px">-</pre>
+          <div class="hint">生成在本地完成，不会发送到任何服务器。</div>
+        </div>
+      </section>
+
+      <section class="tool-panel" id="tp-crun">
+        <div class="panel code-panel">
+          <div class="row" style="margin-bottom:10px">
+            <button class="btn solid" id="c-run">▶ 运行</button>
+            <button class="btn" id="c-stop" disabled>■ 停止</button>
+            <button class="btn" id="c-clear">清空输出</button>
+            <div class="seg" id="c-samples" style="margin-left:auto">
+              <button class="on" data-sample="sum">求和</button>
+              <button data-sample="fib">递归</button>
+              <button data-sample="sort">排序</button>
+              <button data-sample="prime">素数</button>
+            </div>
+          </div>
+          <div class="editor">
+            <div class="gutter" id="c-gutter">1</div>
+            <textarea id="c-code" spellcheck="false" wrap="off">#include &lt;stdio.h&gt;
+
+int main() {
+    int i, sum = 0;
+
+    for (i = 1; i &lt;= 100; i++) {
+        sum += i;
+    }
+
+    printf(&quot;1 + 2 + ... + 100 = %d\n&quot;, sum);
+    return 0;
+}
+</textarea>
+          </div>
+          <div class="console" id="c-out"><span class="c-info">按「运行」执行上面的 C 代码（Ctrl + Enter）。代码不会离开浏览器。</span></div>
+        </div>
+
+        <div class="panel">
+          <p class="panel-title">引擎与限制</p>
+          <div class="hint" style="line-height:1.75">
+            内置 MiniC 解释器，纯前端运行，无需联网。<br>
+            支持：int / char / float / double、变量、一维数组、函数与递归、if / else、while、for、do-while、break / continue、printf / puts / putchar、算术与位运算、三目、自增自减、#define 常量。<br>
+            不支持：指针、结构体、typedef、malloc、scanf、文件读写、多文件与真实链接。业务级代码请用本机 gcc / clang。
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+</div>
+<footer>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">~/</span>
+        <span>Aura</span>
+      </a>
+      <p>记录内核、驱动、逆向与日常折腾。</p>
+    </div>
+    <div class="foot-cols">
+      <div class="foot-col">
+        <h5>站点</h5>
+        <a href="index.html">首页</a>
+        <a href="latest.html">文章</a>
+        <a href="projects.html">项目</a>
+        <a href="tools.html">工具</a>
+        <a href="about.html">关于</a>
+      </div>
+      <div class="foot-col">
+        <h5>订阅</h5>
+        <a href="#">RSS</a>
+        <a href="#">邮件订阅</a>
+        <a href="#">友链</a>
+      </div>
+      <div class="foot-col">
+        <h5>联系</h5>
+        <a href="about.html">关于我</a>
+        <a href="#">GitHub</a>
+        <a href="#">邮箱</a>
+      </div>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Aura · 保持好奇，持续折腾</div>
+</footer>
+
+<script src="assets/app.js"></script>
+<script src="assets/minic.js"></script>
+<script src="assets/tools.js"></script>
+</body>
+</html>

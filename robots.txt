@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# 上线前把下面的域名换成你的真实域名，并同步修改 sitemap.xml
+Sitemap: https://aura.example.com/sitemap.xml

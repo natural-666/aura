@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>项目 · Aura</title>
+<meta name="description" content="Aura 的项目与作品：自制内核、驱动、小工具与硬件改造。" />
+<link rel="stylesheet" href="assets/style.css" />
+<script>
+  // 首屏前应用主题，避免闪烁
+  (function () {
+    try {
+      var q = (location.search.match(/[?&]theme=(light|dark)/) || [])[1];
+      if (q) localStorage.setItem("gb_theme", q);
+      if (localStorage.getItem("gb_theme") === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in" id="topbarIn">
+    <a class="logo" href="index.html">
+      <span class="logo-mark">~/</span>
+      <span>Aura</span>
+    </a>
+    <nav class="nav-main">
+      <a href="index.html">首页</a>
+      <a href="latest.html">文章</a>
+      <a href="projects.html" class="active">项目</a>
+      <a href="tools.html">工具</a>
+      <a href="about.html">关于</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="展开导航">☰</button>
+    <div class="search">
+      <span class="ico">⌕</span>
+      <input type="search" id="q" placeholder="搜索文章…" aria-label="搜索" />
+    </div>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深色 / 浅色主题" title="切换深色 / 浅色主题">
+      <svg class="ic-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z"></path>
+      </svg>
+      <svg class="ic-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4.1"></circle>
+        <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="shell">
+  <div class="crumb">
+    <a href="index.html">Aura</a>
+    <span class="sep">/</span>
+    <span>项目</span>
+    <span class="sep">·</span>
+    <span class="mono" id="clock">--:--:--</span>
+  </div>
+
+  <div class="page-head">
+    <h1>项目 <span class="en">Projects</span></h1>
+    <p>自己写、自己维护的东西。有能跑的代码，也有只到原理图为止的硬件尝试；每个项目都会配一篇说明写清楚怎么用。</p>
+  </div>
+
+  <div class="stat-strip">
+    <span>项目 <b>0</b> 个</span>
+    <span>文章 <b>0</b> 篇</span>
+    <span>仓库 <b>0</b> 个</span>
+    <span class="mono" style="margin-left:auto;color:var(--muted)">按最近更新排序</span>
+  </div>
+
+  <div class="pgrid">
+    <div class="empty-state" style="grid-column:1/-1">
+      <div class="empty-state-ico">🧩</div>
+      <h2 class="empty-state-title">还没有公开的项目</h2>
+      <p>正在整理的项目会陆续放上来：源码地址、依赖、怎么跑起来，以及绕不过去的那些坑。</p>
+      <div class="es-actions">
+        <a class="btn solid" href="latest.html">读文章</a>
+        <a class="btn" href="about.html">关于我</a>
+      </div>
+      <div class="es-note">PROJECTS · 0</div>
+    </div>
+  </div>
+
+  <div class="sec-head" style="margin-top:34px">
+    <h2>收录标准</h2>
+  </div>
+  <div class="box" style="max-width:none">
+    <div class="box-b">
+      <ul class="rules" style="font-size:13px">
+        <li><strong style="color:var(--text)">能跑起来</strong>：仓库里要有构建步骤，不依赖某个只在我机器上存在的环境。</li>
+        <li><strong style="color:var(--text)">写清楚为什么</strong>：不只贴结果，也写清楚当时为什么这么选。</li>
+        <li><strong style="color:var(--text)">有维护状态</strong>：活跃、低频、归档，标在项目卡片上，不装作一直在更新。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a class="logo" href="index.html">
+        <span class="logo-mark">~/</span>
+        <span>Aura</span>
+      </a>
+      <p>记录内核、驱动、逆向与日常折腾。</p>
+    </div>
+    <div class="foot-cols">
+      <div class="foot-col">
+        <h5>站点</h5>
+        <a href="index.html">首页</a>
+        <a href="latest.html">文章</a>
+        <a href="projects.html">项目</a>
+        <a href="tools.html">工具</a>
+        <a href="about.html">关于</a>
+      </div>
+      <div class="foot-col">
+        <h5>订阅</h5>
+        <a href="#">RSS</a>
+        <a href="#">邮件订阅</a>
+        <a href="#">友链</a>
+      </div>
+      <div class="foot-col">
+        <h5>联系</h5>
+        <a href="about.html">关于我</a>
+        <a href="#">GitHub</a>
+        <a href="#">邮箱</a>
+      </div>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Aura · 保持好奇，持续折腾</div>
+</footer>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
