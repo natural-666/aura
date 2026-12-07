@@ -63,52 +63,49 @@
 
   <div class="page-head">
     <h1>书籍 <span class="en">Books</span></h1>
-    <p>读过的书、正在读的书，以及值得反复翻的那几本。每本都配一段笔记：讲清它解决了什么问题、哪里过时了、适合谁读。</p>
+    <p>整本收录的典籍，一页页读得下去的那种。目前两本：《易经》六十四卦，《道德经》八十一章，都是一篇一页。</p>
   </div>
 
   <div class="stat-strip">
-    <span>收录 <b id="bookCount">0</b> 本</span>
-    <span>笔记 <b>0</b> 篇</span>
-    <span>在读 <b>0</b> 本</span>
-    <span class="mono" style="margin-left:auto;color:var(--muted)">按加入时间排序</span>
+    <span>典籍 <b>2</b> 部</span>
+    <span>易经 <b>64</b> 卦</span>
+    <span>道德经 <b>81</b> 章</span>
+    <span class="mono" style="margin-left:auto;color:var(--muted)">静态页面 · 全部本地渲染</span>
   </div>
 
   <div class="sec-head">
-    <h2>书架</h2>
-    <div class="tabs" id="tabs">
-      <button class="on" data-tab="all">全部</button>
-      <button data-tab="reading">在读</button>
-      <button data-tab="done">已读</button>
-      <button data-tab="todo">待读</button>
-    </div>
+    <h2>典籍</h2>
+    <a class="more" href="books/易经.html">全部 →</a>
   </div>
 
-  <!-- 书籍列表由 assets/books.js 读取 books/ 目录自动生成 -->
-  <div class="pgrid" id="bookShelf"></div>
+  <div class="bkshelf">
+    <a class="book" href="books/易经.html">
+      <div class="book-cover">
+        <span class="book-seal">易</span>
+        <span class="book-sym">䷀</span>
+        <span class="book-title">易经</span>
+        <span class="book-sub">周易 · 六十四卦</span>
+      </div>
+      <div class="book-meta">
+        <h3>易经</h3>
+        <span>64 卦 · 386 爻</span>
+      </div>
+    </a>
 
-  <div class="empty-state" id="bookEmpty">
-    <div class="empty-state-ico">📚</div>
-    <h2 class="empty-state-title">书架还是空的</h2>
-    <p>把 .txt 文件放进仓库的 books 文件夹，这里就会自动列出来。目前还没有收录第一本。</p>
-    <div class="es-actions">
-      <a class="btn solid" href="latest.html">先看文章</a>
-      <a class="btn" href="projects.html">看项目</a>
-    </div>
-    <div class="es-note">BOOKS · 0</div>
+    <a class="book" href="books/道德经.html">
+      <div class="book-cover tone-gold">
+        <span class="book-seal">道</span>
+        <span class="book-sym is-word">無</span>
+        <span class="book-title">道德经</span>
+        <span class="book-sub">老子 · 八十一章</span>
+      </div>
+      <div class="book-meta">
+        <h3>道德经</h3>
+        <span>81 章 · 6450 字</span>
+      </div>
+    </a>
   </div>
 
-  <div class="sec-head" style="margin-top:34px">
-    <h2>收录说明</h2>
-  </div>
-  <div class="box" style="max-width:none">
-    <div class="box-b">
-      <ul class="rules" style="font-size:13px">
-        <li><strong style="color:var(--text)">只收读过的</strong>：没读完也可以收，但会标成「在读」，不会写成已读推荐。</li>
-        <li><strong style="color:var(--text)">必须有笔记</strong>：只列书名没有意义，重要的是它和你实际写过的东西之间的关系。</li>
-        <li><strong style="color:var(--text)">标出过时的部分</strong>：底层书最容易过时，哪一章已经不适用会直接写清楚。</li>
-      </ul>
-    </div>
-  </div>
 </div>
 
 <footer>
@@ -148,6 +145,5 @@
 </footer>
 
 <script src="assets/app.js"></script>
-<script src="assets/books.js"></script>
 </body>
 </html>

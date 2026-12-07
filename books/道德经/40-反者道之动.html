@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>反者道之动 · 第四十章 · 道德经 · Aura</title>
+<meta name="description" content="道德经第四十章（反者道之动）：反者道之动；弱者道之用。天下万物生于有，有生于无。" />
+<link rel="stylesheet" href="../../assets/style.css" />
+<link rel="stylesheet" href="../../assets/ddj.css" />
+<script>
+  // 首屏前应用主题，避免闪烁
+  (function () {
+    try {
+      var q = (location.search.match(/[?&]theme=(light|dark)/) || [])[1];
+      if (q) localStorage.setItem("gb_theme", q);
+      if (localStorage.getItem("gb_theme") === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in" id="topbarIn">
+    <a class="logo" href="../../index.html">
+      <span class="logo-mark">~/</span>
+      <span>Aura</span>
+    </a>
+    <nav class="nav-main">
+      <a href="../../index.html">首页</a>
+      <a href="../../latest.html">文章</a>
+      <a href="../../projects.html">项目</a>
+      <a href="../../tools.html">工具</a>
+      <a href="../../books.html" class="active">书籍</a>
+      <a href="../../about.html">关于</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="展开导航">☰</button>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深色 / 浅色主题" title="切换深色 / 浅色主题">
+      <svg class="ic-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z"></path>
+      </svg>
+      <svg class="ic-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4.1"></circle>
+        <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="shell">
+  <div class="crumb">
+    <a href="../../index.html">Aura</a>
+    <span class="sep">/</span>
+    <a href="../../books.html">书籍</a>
+    <span class="sep">/</span>
+    <a href="../道德经.html">道德经</a>
+    <span class="sep">/</span>
+    <span>第四十章</span>
+    <span class="sep">·</span>
+    <span class="mono" id="clock">--:--:--</span>
+  </div>
+
+  <div class="chpage">
+    <div class="ch-hero">
+      <span class="ch-no">40</span>
+      <div class="ch-titles">
+        <h1 class="ch-title">反者道之动</h1>
+        <div class="ch-meta">道德经 · 第四十章 · 25 字</div>
+      </div>
+    </div>
+
+    <div class="ch-sec">
+      <h2 class="sec-t">章文</h2>
+      <p class="ch-text">反者道之动；弱者道之用。天下万物生于有，有生于无。</p>
+    </div>
+
+    <nav class="pager">
+      <a class="btn" id="pPrev" href="39-昔之得一者.html">← <em>39</em> 昔之得一者</a>
+      <a class="btn mid" href="../道德经.html">章目</a>
+      <a class="btn solid" id="pNext" href="41-上士闻道.html"><em>41</em> 上士闻道 →</a>
+    </nav>
+
+    <p class="kbd-tip">← → 切换上一章 / 下一章</p>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a class="logo" href="../../index.html">
+        <span class="logo-mark">~/</span>
+        <span>Aura</span>
+      </a>
+      <p>记录内核、驱动、逆向与日常折腾。</p>
+    </div>
+    <div class="foot-cols">
+      <div class="foot-col">
+        <h5>站点</h5>
+        <a href="../../index.html">首页</a>
+        <a href="../../latest.html">文章</a>
+        <a href="../../projects.html">项目</a>
+        <a href="../../tools.html">工具</a>
+        <a href="../../books.html">书籍</a>
+        <a href="../../about.html">关于</a>
+      </div>
+      <div class="foot-col">
+        <h5>订阅</h5>
+        <a href="#">RSS</a>
+        <a href="#">邮件订阅</a>
+        <a href="#">友链</a>
+      </div>
+      <div class="foot-col">
+        <h5>联系</h5>
+        <a href="../../about.html">关于我</a>
+        <a href="#">GitHub</a>
+        <a href="#">邮箱</a>
+      </div>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Aura · 保持好奇，持续折腾</div>
+</footer>
+
+<script src="../../assets/app.js"></script>
+<script>
+document.addEventListener("keydown", function (e) {
+  var t = e.target && (e.target.tagName || "").toLowerCase();
+  if (t === "input" || t === "textarea" || e.metaKey || e.ctrlKey || e.altKey) return;
+  var id = e.key === "ArrowLeft" ? "pPrev" : e.key === "ArrowRight" ? "pNext" : "";
+  if (!id) return;
+  var el = document.getElementById(id);
+  if (el) location.href = el.getAttribute("href");
+});
+</script>
+</body>
+</html>

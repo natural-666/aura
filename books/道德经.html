@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>道德经 · 八十一章 · Aura</title>
+<meta name="description" content="老子《道德经》八十一章全文，每章独立成页。" />
+<link rel="stylesheet" href="../assets/style.css" />
+<link rel="stylesheet" href="../assets/ddj.css" />
+<script>
+  // 首屏前应用主题，避免闪烁
+  (function () {
+    try {
+      var q = (location.search.match(/[?&]theme=(light|dark)/) || [])[1];
+      if (q) localStorage.setItem("gb_theme", q);
+      if (localStorage.getItem("gb_theme") === "light") {
+        document.documentElement.setAttribute("data-theme", "light");
+      }
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in" id="topbarIn">
+    <a class="logo" href="../index.html">
+      <span class="logo-mark">~/</span>
+      <span>Aura</span>
+    </a>
+    <nav class="nav-main">
+      <a href="../index.html">首页</a>
+      <a href="../latest.html">文章</a>
+      <a href="../projects.html">项目</a>
+      <a href="../tools.html">工具</a>
+      <a href="../books.html" class="active">书籍</a>
+      <a href="../about.html">关于</a>
+    </nav>
+    <button class="menu-btn" id="menuBtn" aria-label="展开导航">☰</button>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="切换深色 / 浅色主题" title="切换深色 / 浅色主题">
+      <svg class="ic-moon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7z"></path>
+      </svg>
+      <svg class="ic-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+        <circle cx="12" cy="12" r="4.1"></circle>
+        <path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"></path>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div class="shell">
+  <div class="crumb">
+    <a href="../index.html">Aura</a>
+    <span class="sep">/</span>
+    <a href="../books.html">书籍</a>
+    <span class="sep">/</span>
+    <span>道德经</span>
+    <span class="sep">·</span>
+    <span class="mono" id="clock">--:--:--</span>
+  </div>
+
+  <div class="page-head">
+    <h1>道德经 <span class="en">Tao Te Ching</span></h1>
+    <p>老子五千言，八十一章。点任意一章进入该章页面，上一章、下一章可直接翻。</p>
+  </div>
+
+  <div class="stat-strip">
+    <span>章 <b>81</b></span>
+    <span>字 <b>6450</b></span>
+    <span class="mono" style="margin-left:auto;color:var(--muted)">通行本 · 王弼注本</span>
+  </div>
+
+  <div class="sec-head">
+    <h2>章目</h2>
+    <a class="more" href="#" id="randCh">随机一章 →</a>
+  </div>
+
+  <div class="dd-tools">
+    <input type="search" id="chQ" placeholder="搜索章名或章号，例如 水、33、八十一…" aria-label="搜索章名" />
+    <span class="hint" id="chHit">81 / 81</span>
+  </div>
+
+  <div class="ch-grid" id="chGrid">
+<a class="ch-c" href="道德经/01-道可道.html" data-k="道可道 01 一"><span class="c-no">01</span><span class="c-name">道可道</span></a><a class="ch-c" href="道德经/02-天下皆知美.html" data-k="天下皆知美 02 二"><span class="c-no">02</span><span class="c-name">天下皆知美</span></a><a class="ch-c" href="道德经/03-不尚贤.html" data-k="不尚贤 03 三"><span class="c-no">03</span><span class="c-name">不尚贤</span></a><a class="ch-c" href="道德经/04-道冲.html" data-k="道冲 04 四"><span class="c-no">04</span><span class="c-name">道冲</span></a><a class="ch-c" href="道德经/05-天地不仁.html" data-k="天地不仁 05 五"><span class="c-no">05</span><span class="c-name">天地不仁</span></a><a class="ch-c" href="道德经/06-谷神不死.html" data-k="谷神不死 06 六"><span class="c-no">06</span><span class="c-name">谷神不死</span></a><a class="ch-c" href="道德经/07-天长地久.html" data-k="天长地久 07 七"><span class="c-no">07</span><span class="c-name">天长地久</span></a><a class="ch-c" href="道德经/08-上善若水.html" data-k="上善若水 08 八"><span class="c-no">08</span><span class="c-name">上善若水</span></a><a class="ch-c" href="道德经/09-持而盈之.html" data-k="持而盈之 09 九"><span class="c-no">09</span><span class="c-name">持而盈之</span></a><a class="ch-c" href="道德经/10-载营魄抱一.html" data-k="载营魄抱一 10 十"><span class="c-no">10</span><span class="c-name">载营魄抱一</span></a><a class="ch-c" href="道德经/11-三十辐.html" data-k="三十辐 11 十一"><span class="c-no">11</span><span class="c-name">三十辐</span></a><a class="ch-c" href="道德经/12-五色令人目盲.html" data-k="五色令人目盲 12 十二"><span class="c-no">12</span><span class="c-name">五色令人目盲</span></a><a class="ch-c" href="道德经/13-宠辱若惊.html" data-k="宠辱若惊 13 十三"><span class="c-no">13</span><span class="c-name">宠辱若惊</span></a><a class="ch-c" href="道德经/14-视之不见.html" data-k="视之不见 14 十四"><span class="c-no">14</span><span class="c-name">视之不见</span></a><a class="ch-c" href="道德经/15-古之善为士.html" data-k="古之善为士 15 十五"><span class="c-no">15</span><span class="c-name">古之善为士</span></a><a class="ch-c" href="道德经/16-致虚极.html" data-k="致虚极 16 十六"><span class="c-no">16</span><span class="c-name">致虚极</span></a><a class="ch-c" href="道德经/17-太上.html" data-k="太上 17 十七"><span class="c-no">17</span><span class="c-name">太上</span></a><a class="ch-c" href="道德经/18-大道废.html" data-k="大道废 18 十八"><span class="c-no">18</span><span class="c-name">大道废</span></a><a class="ch-c" href="道德经/19-绝圣弃智.html" data-k="绝圣弃智 19 十九"><span class="c-no">19</span><span class="c-name">绝圣弃智</span></a><a class="ch-c" href="道德经/20-绝学无忧.html" data-k="绝学无忧 20 二十"><span class="c-no">20</span><span class="c-name">绝学无忧</span></a><a class="ch-c" href="道德经/21-孔德之容.html" data-k="孔德之容 21 二十一"><span class="c-no">21</span><span class="c-name">孔德之容</span></a><a class="ch-c" href="道德经/22-曲则全.html" data-k="曲则全 22 二十二"><span class="c-no">22</span><span class="c-name">曲则全</span></a><a class="ch-c" href="道德经/23-希言自然.html" data-k="希言自然 23 二十三"><span class="c-no">23</span><span class="c-name">希言自然</span></a><a class="ch-c" href="道德经/24-企者不立.html" data-k="企者不立 24 二十四"><span class="c-no">24</span><span class="c-name">企者不立</span></a><a class="ch-c" href="道德经/25-有物混成.html" data-k="有物混成 25 二十五"><span class="c-no">25</span><span class="c-name">有物混成</span></a><a class="ch-c" href="道德经/26-重为轻根.html" data-k="重为轻根 26 二十六"><span class="c-no">26</span><span class="c-name">重为轻根</span></a><a class="ch-c" href="道德经/27-善行无辙迹.html" data-k="善行无辙迹 27 二十七"><span class="c-no">27</span><span class="c-name">善行无辙迹</span></a><a class="ch-c" href="道德经/28-知其雄.html" data-k="知其雄 28 二十八"><span class="c-no">28</span><span class="c-name">知其雄</span></a><a class="ch-c" href="道德经/29-将欲取天下.html" data-k="将欲取天下 29 二十九"><span class="c-no">29</span><span class="c-name">将欲取天下</span></a><a class="ch-c" href="道德经/30-以道佐人主.html" data-k="以道佐人主 30 三十"><span class="c-no">30</span><span class="c-name">以道佐人主</span></a><a class="ch-c" href="道德经/31-夫兵者.html" data-k="夫兵者 31 三十一"><span class="c-no">31</span><span class="c-name">夫兵者</span></a><a class="ch-c" href="道德经/32-道常无名.html" data-k="道常无名 32 三十二"><span class="c-no">32</span><span class="c-name">道常无名</span></a><a class="ch-c" href="道德经/33-知人者智.html" data-k="知人者智 33 三十三"><span class="c-no">33</span><span class="c-name">知人者智</span></a><a class="ch-c" href="道德经/34-大道泛兮.html" data-k="大道泛兮 34 三十四"><span class="c-no">34</span><span class="c-name">大道泛兮</span></a><a class="ch-c" href="道德经/35-执大象.html" data-k="执大象 35 三十五"><span class="c-no">35</span><span class="c-name">执大象</span></a><a class="ch-c" href="道德经/36-将欲歙之.html" data-k="将欲歙之 36 三十六"><span class="c-no">36</span><span class="c-name">将欲歙之</span></a><a class="ch-c" href="道德经/37-道常无为.html" data-k="道常无为 37 三十七"><span class="c-no">37</span><span class="c-name">道常无为</span></a><a class="ch-c" href="道德经/38-上德不德.html" data-k="上德不德 38 三十八"><span class="c-no">38</span><span class="c-name">上德不德</span></a><a class="ch-c" href="道德经/39-昔之得一者.html" data-k="昔之得一者 39 三十九"><span class="c-no">39</span><span class="c-name">昔之得一者</span></a><a class="ch-c" href="道德经/40-反者道之动.html" data-k="反者道之动 40 四十"><span class="c-no">40</span><span class="c-name">反者道之动</span></a><a class="ch-c" href="道德经/41-上士闻道.html" data-k="上士闻道 41 四十一"><span class="c-no">41</span><span class="c-name">上士闻道</span></a><a class="ch-c" href="道德经/42-道生一.html" data-k="道生一 42 四十二"><span class="c-no">42</span><span class="c-name">道生一</span></a><a class="ch-c" href="道德经/43-天下之至柔.html" data-k="天下之至柔 43 四十三"><span class="c-no">43</span><span class="c-name">天下之至柔</span></a><a class="ch-c" href="道德经/44-名与身孰亲.html" data-k="名与身孰亲 44 四十四"><span class="c-no">44</span><span class="c-name">名与身孰亲</span></a><a class="ch-c" href="道德经/45-大成若缺.html" data-k="大成若缺 45 四十五"><span class="c-no">45</span><span class="c-name">大成若缺</span></a><a class="ch-c" href="道德经/46-天下有道.html" data-k="天下有道 46 四十六"><span class="c-no">46</span><span class="c-name">天下有道</span></a><a class="ch-c" href="道德经/47-不出户.html" data-k="不出户 47 四十七"><span class="c-no">47</span><span class="c-name">不出户</span></a><a class="ch-c" href="道德经/48-为学日益.html" data-k="为学日益 48 四十八"><span class="c-no">48</span><span class="c-name">为学日益</span></a><a class="ch-c" href="道德经/49-圣人无常心.html" data-k="圣人无常心 49 四十九"><span class="c-no">49</span><span class="c-name">圣人无常心</span></a><a class="ch-c" href="道德经/50-出生入死.html" data-k="出生入死 50 五十"><span class="c-no">50</span><span class="c-name">出生入死</span></a><a class="ch-c" href="道德经/51-道生之.html" data-k="道生之 51 五十一"><span class="c-no">51</span><span class="c-name">道生之</span></a><a class="ch-c" href="道德经/52-天下有始.html" data-k="天下有始 52 五十二"><span class="c-no">52</span><span class="c-name">天下有始</span></a><a class="ch-c" href="道德经/53-使我介然有知.html" data-k="使我介然有知 53 五十三"><span class="c-no">53</span><span class="c-name">使我介然有知</span></a><a class="ch-c" href="道德经/54-善建者不拔.html" data-k="善建者不拔 54 五十四"><span class="c-no">54</span><span class="c-name">善建者不拔</span></a><a class="ch-c" href="道德经/55-含德之厚.html" data-k="含德之厚 55 五十五"><span class="c-no">55</span><span class="c-name">含德之厚</span></a><a class="ch-c" href="道德经/56-知者不言.html" data-k="知者不言 56 五十六"><span class="c-no">56</span><span class="c-name">知者不言</span></a><a class="ch-c" href="道德经/57-以正治国.html" data-k="以正治国 57 五十七"><span class="c-no">57</span><span class="c-name">以正治国</span></a><a class="ch-c" href="道德经/58-其政闷闷.html" data-k="其政闷闷 58 五十八"><span class="c-no">58</span><span class="c-name">其政闷闷</span></a><a class="ch-c" href="道德经/59-治人事天.html" data-k="治人事天 59 五十九"><span class="c-no">59</span><span class="c-name">治人事天</span></a><a class="ch-c" href="道德经/60-治大国.html" data-k="治大国 60 六十"><span class="c-no">60</span><span class="c-name">治大国</span></a><a class="ch-c" href="道德经/61-大国者下流.html" data-k="大国者下流 61 六十一"><span class="c-no">61</span><span class="c-name">大国者下流</span></a><a class="ch-c" href="道德经/62-道者万物之奥.html" data-k="道者万物之奥 62 六十二"><span class="c-no">62</span><span class="c-name">道者万物之奥</span></a><a class="ch-c" href="道德经/63-为无为.html" data-k="为无为 63 六十三"><span class="c-no">63</span><span class="c-name">为无为</span></a><a class="ch-c" href="道德经/64-其安易持.html" data-k="其安易持 64 六十四"><span class="c-no">64</span><span class="c-name">其安易持</span></a><a class="ch-c" href="道德经/65-古之善为道者.html" data-k="古之善为道者 65 六十五"><span class="c-no">65</span><span class="c-name">古之善为道者</span></a><a class="ch-c" href="道德经/66-江海所以能为百谷王.html" data-k="江海所以能为百谷王 66 六十六"><span class="c-no">66</span><span class="c-name">江海所以能为百谷王</span></a><a class="ch-c" href="道德经/67-天下皆谓我道大.html" data-k="天下皆谓我道大 67 六十七"><span class="c-no">67</span><span class="c-name">天下皆谓我道大</span></a><a class="ch-c" href="道德经/68-善为士者.html" data-k="善为士者 68 六十八"><span class="c-no">68</span><span class="c-name">善为士者</span></a><a class="ch-c" href="道德经/69-用兵有言.html" data-k="用兵有言 69 六十九"><span class="c-no">69</span><span class="c-name">用兵有言</span></a><a class="ch-c" href="道德经/70-吾言甚易知.html" data-k="吾言甚易知 70 七十"><span class="c-no">70</span><span class="c-name">吾言甚易知</span></a><a class="ch-c" href="道德经/71-知不知.html" data-k="知不知 71 七十一"><span class="c-no">71</span><span class="c-name">知不知</span></a><a class="ch-c" href="道德经/72-民不畏威.html" data-k="民不畏威 72 七十二"><span class="c-no">72</span><span class="c-name">民不畏威</span></a><a class="ch-c" href="道德经/73-勇于敢则杀.html" data-k="勇于敢则杀 73 七十三"><span class="c-no">73</span><span class="c-name">勇于敢则杀</span></a><a class="ch-c" href="道德经/74-民不畏死.html" data-k="民不畏死 74 七十四"><span class="c-no">74</span><span class="c-name">民不畏死</span></a><a class="ch-c" href="道德经/75-民之饥.html" data-k="民之饥 75 七十五"><span class="c-no">75</span><span class="c-name">民之饥</span></a><a class="ch-c" href="道德经/76-人之生也柔弱.html" data-k="人之生也柔弱 76 七十六"><span class="c-no">76</span><span class="c-name">人之生也柔弱</span></a><a class="ch-c" href="道德经/77-天之道.html" data-k="天之道 77 七十七"><span class="c-no">77</span><span class="c-name">天之道</span></a><a class="ch-c" href="道德经/78-天下莫柔弱于水.html" data-k="天下莫柔弱于水 78 七十八"><span class="c-no">78</span><span class="c-name">天下莫柔弱于水</span></a><a class="ch-c" href="道德经/79-和大怨.html" data-k="和大怨 79 七十九"><span class="c-no">79</span><span class="c-name">和大怨</span></a><a class="ch-c" href="道德经/80-小国寡民.html" data-k="小国寡民 80 八十"><span class="c-no">80</span><span class="c-name">小国寡民</span></a><a class="ch-c" href="道德经/81-信言不美.html" data-k="信言不美 81 八十一"><span class="c-no">81</span><span class="c-name">信言不美</span></a>  </div>
+
+  <div class="sec-head" style="margin-top:34px">
+    <h2>说明</h2>
+  </div>
+  <div class="box" style="max-width:none">
+    <div class="box-b">
+      <ul class="rules" style="font-size:13px">
+        <li><strong style="color:var(--text)">底本</strong>：通行本（王弼注本系统），八十一章，起「道可道」终「信言不美」。</li>
+        <li><strong style="color:var(--text)">章名</strong>：原书各章无题，此处取该章首句，仅作检索用。</li>
+        <li><strong style="color:var(--text)">异文</strong>：与帛书本、郭店楚简本有出入的地方，此处统一从通行本，不作校勘。</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="foot-in">
+    <div class="foot-brand">
+      <a class="logo" href="../index.html">
+        <span class="logo-mark">~/</span>
+        <span>Aura</span>
+      </a>
+      <p>记录内核、驱动、逆向与日常折腾。</p>
+    </div>
+    <div class="foot-cols">
+      <div class="foot-col">
+        <h5>站点</h5>
+        <a href="../index.html">首页</a>
+        <a href="../latest.html">文章</a>
+        <a href="../projects.html">项目</a>
+        <a href="../tools.html">工具</a>
+        <a href="../books.html">书籍</a>
+        <a href="../about.html">关于</a>
+      </div>
+      <div class="foot-col">
+        <h5>订阅</h5>
+        <a href="#">RSS</a>
+        <a href="#">邮件订阅</a>
+        <a href="#">友链</a>
+      </div>
+      <div class="foot-col">
+        <h5>联系</h5>
+        <a href="../about.html">关于我</a>
+        <a href="#">GitHub</a>
+        <a href="#">邮箱</a>
+      </div>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Aura · 保持好奇，持续折腾</div>
+</footer>
+
+<script src="../assets/app.js"></script>
+<script>
+(function () {
+  var box = document.getElementById("chQ");
+  var hit = document.getElementById("chHit");
+  var cards = [].slice.call(document.querySelectorAll(".ch-c"));
+  var rand = document.getElementById("randCh");
+  if (!box) return;
+  var total = cards.length;
+
+  function apply() {
+    var v = box.value.trim().toLowerCase();
+    var n = 0;
+    cards.forEach(function (c) {
+      var ok = !v || (c.getAttribute("data-k") || "").indexOf(v) >= 0;
+      c.style.display = ok ? "" : "none";
+      if (ok) n++;
+    });
+    if (hit) hit.textContent = n + " / " + total;
+  }
+
+  box.addEventListener("input", apply);
+  apply();
+
+  if (rand) {
+    rand.addEventListener("click", function (e) {
+      e.preventDefault();
+      location.href = cards[Math.floor(Math.random() * cards.length)].getAttribute("href");
+    });
+  }
+})();
+</script>
+</body>
+</html>

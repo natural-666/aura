@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>关于 · Aura</title>
-<meta name="description" content="关于 Aura：一个写内核、拆硬件、做小工具的人，以及这个博客的由来。" />
+<meta name="description" content="关于 Aura：从零手写 x86-64 操作系统的独立开发者，记录内核、驱动、图形与工具的实现过程。" />
 <link rel="stylesheet" href="assets/style.css" />
 <script>
   // 首屏前应用主题，避免闪烁
@@ -68,8 +68,8 @@
         <div class="hero-body">
           <h1 class="hero-name">Aura</h1>
           <p class="hero-bio">
-            喜欢把东西拆开看：从引导扇区到用户态，从 USB 描述符到网卡寄存器。<br />
-            写这个博客，是为了把那些「当时想明白了、过两周又忘了」的东西留下来。
+            我在自己写一个操作系统：从引导、内存管理、调度，到文件系统、驱动和窗口系统，一层层手写，不用现成的内核。<br />
+            它出错时只给两种反馈——黑屏，或者重启。所以这个站记的都是定位过程，省得下次再撞一遍。
           </p>
           <div class="hero-links">
             <a class="btn sm" href="latest.html">读文章</a>
@@ -80,15 +80,36 @@
       </section>
 
       <div class="sec-head" style="margin-top:26px">
+        <h2>自我介绍</h2>
+      </div>
+      <div class="box" style="max-width:none">
+        <div class="box-b">
+          <p class="notice" style="line-height:1.9;margin:0">我是 Aura，一个把大部分空闲时间花在底层的人。起点只是想弄明白「按下电源键之后，机器到底做了什么」，于是一路从引导扇区写到了图形界面：现在这套系统能自己启动、认内存、挂文件系统、起桌面、开窗口、跑命令，也能在真机上点亮 USB 键盘、鼠标和网卡。</p>
+          <p class="notice" style="line-height:1.9;margin:11px 0 0">写它的过程基本就是持续排查问题：页表少映射一位、中断忘了发 EOI、DMA 缓冲没对齐、寄存器偏移差四个字节，症状往往只有一个——黑屏或者重启。所以这里写的东西都很具体：什么现象、怎么定位、最后改的是哪一行。</p>
+          <p class="notice" style="line-height:1.9;margin:11px 0 0">内核之外，上面那一层我也自己做：桌面、终端、文件管理器、浏览器，以及这个站点本身。原则很简单——能在本地算完的，就不往服务器传。</p>
+        </div>
+      </div>
+
+      <div class="sec-head" style="margin-top:26px">
         <h2>在做的事</h2>
       </div>
       <div class="box" style="max-width:none">
         <div class="box-b">
           <ul class="rules" style="font-size:13px">
-            <li><strong style="color:var(--text)">自制操作系统</strong>：从引导、内存管理、调度到文件系统与图形界面，一层层自己写。</li>
-            <li><strong style="color:var(--text)">驱动</strong>：USB、存储、网卡，边看规范边在真机上试。</li>
-            <li><strong style="color:var(--text)">小工具</strong>：能在浏览器里算完的，就不往服务器上传。</li>
+            <li><strong style="color:var(--text)">内核</strong>：x86-64 长模式启动、buddy 与 slab 内存管理、四级页表、抢占式调度、VFS 与 FAT、系统调用、用户态模块的加载与隔离。</li>
+            <li><strong style="color:var(--text)">驱动</strong>：xHCI（USB 键盘 / 鼠标 / U 盘）、AHCI 与 NVMe、e1000e 网卡、ACPI 电源、PS/2。对着规范一页页读，再上真机验证。</li>
+            <li><strong style="color:var(--text)">图形与桌面</strong>：帧缓冲控制台、字库与字体覆盖层、窗口管理、桌面环境，控件全部自己画，不依赖现成 GUI 库。</li>
+            <li><strong style="color:var(--text)">应用与工具</strong>：终端与命令体系、文件管理器、浏览器；以及浏览器里就能算完的小工具。</li>
           </ul>
+        </div>
+      </div>
+
+      <div class="sec-head" style="margin-top:26px">
+        <h2>关于这个站</h2>
+      </div>
+      <div class="box" style="max-width:none">
+        <div class="box-b">
+          <p class="notice" style="line-height:1.9;margin:0">纯静态页面，没有后端也没有数据库，样式和脚本都是手写的。文章是排错笔记，按「问题 → 现象 → 定位 → 改法」写，不是教程；工具页里的换算、编解码全部在浏览器里跑，输入的内容不会离开这台机器。</p>
         </div>
       </div>
 
@@ -96,9 +117,9 @@
         <h2>关注方向</h2>
       </div>
       <div class="tagcloud" style="margin-bottom:6px">
-        <span>#内核</span><span>#x86-64</span><span>#驱动</span><span>#USB</span>
-        <span>#逆向</span><span>#调试</span><span>#硬件</span><span>#嵌入式</span>
-        <span>#工具链</span>
+        <span>#操作系统</span><span>#x86-64</span><span>#内核</span><span>#驱动</span>
+        <span>#USB</span><span>#文件系统</span><span>#调度</span><span>#图形</span>
+        <span>#Rust</span><span>#逆向</span><span>#调试</span><span>#工具链</span>
       </div>
 
     </main>
@@ -108,7 +129,8 @@
         <div class="box-h">📇 资料</div>
         <div class="box-b members">
           <div class="member"><span class="cnt">名字</span><span class="nm">Aura</span><span class="cnt"></span></div>
-          <div class="member"><span class="cnt">方向</span><span class="nm">系统 / 驱动</span><span class="cnt"></span></div>
+          <div class="member"><span class="cnt">方向</span><span class="nm">内核 / 驱动 / 图形</span><span class="cnt"></span></div>
+          <div class="member"><span class="cnt">在做</span><span class="nm">自研 x86-64 系统</span><span class="cnt"></span></div>
           <div class="member"><span class="cnt">状态</span><span class="nm">持续折腾</span><span class="cnt"></span></div>
         </div>
       </div>

@@ -1,0 +1,118 @@
+/* 道德经样式：books/道德经.html（章目）与 books/道德经/*.html（单章）共用 */
+
+/* ---------------- 章目页 ---------------- */
+.dd-tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 0 0 18px; }
+.dd-tools input {
+  flex: 1 1 240px; height: 34px; padding: 0 11px;
+  border: 1px solid var(--line-2); border-radius: 9px;
+  background: var(--input); color: var(--text);
+  font-size: 13.5px; font-family: inherit; outline: none;
+}
+.dd-tools input:focus { border-color: rgba(var(--amber-rgb), 0.5); box-shadow: 0 0 0 3px rgba(var(--amber-rgb), 0.1); }
+.dd-tools .hint { font-size: 12px; color: var(--muted-3); font-family: ui-monospace, Consolas, monospace; }
+
+.ch-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(146px, 1fr)); gap: 8px; }
+.ch-c {
+  display: flex; align-items: center; gap: 9px;
+  padding: 9px 11px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--panel); color: var(--text-2);
+  transition: border-color 0.18s, background 0.18s, color 0.18s, transform 0.18s;
+}
+.ch-c:hover {
+  border-color: rgba(var(--amber-rgb), 0.45); background: var(--panel-2);
+  color: var(--text); transform: translateY(-2px);
+}
+.ch-c .c-no {
+  flex: none; min-width: 1.9em;
+  font-size: 11.5px; color: var(--amber);
+  font-family: ui-monospace, Consolas, monospace;
+}
+.ch-c .c-name {
+  font-size: 13.5px; font-weight: 600;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+
+/* ---------------- 单章页 ---------------- */
+.chpage { max-width: 760px; margin: 0 auto; }
+
+.ch-hero {
+  position: relative;
+  display: flex; align-items: center; gap: 18px;
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background:
+    radial-gradient(120% 130% at 0% 0%, rgba(var(--amber-rgb), 0.1), transparent 62%),
+    var(--panel);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.ch-hero::before {
+  content: "";
+  position: absolute; inset: 8px;
+  border: 1px solid rgba(var(--amber-rgb), 0.12);
+  border-radius: 9px;
+  pointer-events: none;
+}
+.ch-no {
+  flex: none;
+  font-size: 52px; line-height: 1;
+  color: var(--amber);
+  font-family: ui-monospace, Consolas, monospace;
+  letter-spacing: -1px;
+  opacity: 0.85;
+}
+.ch-titles { min-width: 0; }
+.ch-title { margin: 0; font-size: 25px; letter-spacing: 3px; color: var(--text); }
+.ch-meta {
+  margin-top: 7px; font-size: 11.5px; letter-spacing: 1px;
+  color: var(--muted-3); font-family: ui-monospace, Consolas, monospace;
+}
+
+.ch-sec {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  padding: 17px 20px 19px;
+  margin-bottom: 12px;
+}
+.sec-t {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0 0 12px;
+  font-size: 12.5px; font-weight: 600; letter-spacing: 2px;
+  color: var(--muted-2);
+}
+.sec-t::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+.ch-text {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 2.2;
+  letter-spacing: 0.4px;
+  color: var(--text);
+  text-align: justify;
+  text-justify: inter-ideograph;
+}
+
+.pager { display: flex; gap: 10px; align-items: center; margin: 18px 0 6px; }
+.pager .btn { flex: none; }
+.pager .btn.mid { margin: 0 auto; }
+.pager .btn em { font-style: normal; color: var(--muted-3); font-size: 11.5px; font-family: ui-monospace, Consolas, monospace; }
+.pager .btn:hover em { color: inherit; }
+
+.kbd-tip {
+  text-align: center; margin: 14px 0 0;
+  font-size: 11.5px; color: var(--muted-3);
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+@media (max-width: 640px) {
+  .ch-grid { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); }
+  .ch-hero { padding: 18px 16px; gap: 14px; }
+  .ch-no { font-size: 40px; }
+  .ch-title { font-size: 21px; letter-spacing: 2px; }
+  .ch-sec { padding: 14px 14px 16px; }
+  .ch-text { font-size: 14.5px; line-height: 2.1; }
+  .pager { flex-wrap: wrap; }
+  .pager .btn.mid { margin: 0; }
+}

@@ -1,0 +1,133 @@
+/* 易经页样式：books/易经.html（卦目）与 books/易经/*.html（单卦）共用 */
+
+/* ---------------- 卦目页 ---------------- */
+.yi-tools { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin: 0 0 18px; }
+.yi-tools input {
+  flex: 1 1 240px; height: 34px; padding: 0 11px;
+  border: 1px solid var(--line-2); border-radius: 9px;
+  background: var(--input); color: var(--text);
+  font-size: 13.5px; font-family: inherit; outline: none;
+}
+.yi-tools input:focus { border-color: rgba(var(--cyan-rgb), 0.5); box-shadow: 0 0 0 3px rgba(var(--cyan-rgb), 0.1); }
+.yi-tools .hint { font-size: 12px; color: var(--muted-3); font-family: ui-monospace, Consolas, monospace; }
+
+.gua-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
+.gua-c {
+  display: flex; align-items: center; gap: 8px;
+  padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px;
+  background: var(--panel); color: var(--text-2);
+  transition: border-color 0.18s, background 0.18s, color 0.18s, transform 0.18s;
+}
+.gua-c:hover {
+  border-color: rgba(var(--cyan-rgb), 0.42); background: var(--panel-2);
+  color: var(--text); transform: translateY(-2px);
+}
+.gua-c .c-sym {
+  font-size: 20px; line-height: 1; color: var(--cyan); flex: none;
+  font-family: "Segoe UI Symbol", "Noto Sans Symbols2", "Apple Symbols", "Symbola", serif;
+}
+.gua-c .c-name { font-size: 13.5px; font-weight: 600; }
+.gua-c .c-no { margin-left: auto; font-size: 11px; color: var(--muted-3); font-family: ui-monospace, Consolas, monospace; }
+
+/* ---------------- 单卦页 ---------------- */
+.guapage { max-width: 780px; margin: 0 auto; }
+
+.gua-hero {
+  position: relative;
+  text-align: center;
+  padding: 30px 18px 24px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background:
+    radial-gradient(120% 120% at 50% 0%, rgba(var(--cyan-rgb), 0.09), transparent 62%),
+    var(--panel);
+  margin-bottom: 16px;
+  overflow: hidden;
+}
+.gua-hero::before {
+  content: "";
+  position: absolute; inset: 9px;
+  border: 1px solid rgba(var(--cyan-rgb), 0.1);
+  border-radius: 9px;
+  pointer-events: none;
+}
+.gua-big {
+  display: block;
+  font-size: 104px;
+  line-height: 1;
+  color: var(--cyan);
+  margin-bottom: 14px;
+  font-family: "Segoe UI Symbol", "Noto Sans Symbols2", "Apple Symbols", "Symbola", serif;
+  text-shadow: 0 0 34px rgba(var(--cyan-rgb), 0.22);
+}
+.gua-title { margin: 0; font-size: 28px; letter-spacing: 9px; text-indent: 9px; color: var(--text); }
+.gua-meta {
+  margin-top: 9px;
+  font-size: 11.5px; letter-spacing: 1px;
+  color: var(--muted-3);
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+.gua-sec {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  padding: 15px 18px 17px;
+  margin-bottom: 12px;
+}
+.sec-t {
+  display: flex; align-items: center; gap: 8px;
+  margin: 0 0 11px;
+  font-size: 12.5px; font-weight: 600; letter-spacing: 2px;
+  color: var(--muted-2);
+}
+.sec-t::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+.gua-ci {
+  margin: 0;
+  padding-left: 13px;
+  border-left: 2px solid rgba(var(--cyan-rgb), 0.5);
+  font-size: 15px; line-height: 2; color: var(--text);
+}
+
+.yao-list { list-style: none; margin: 0; padding: 0; }
+.yao-list li {
+  display: flex; gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px dashed var(--line);
+  font-size: 14px; line-height: 1.95; color: var(--text-2);
+}
+.yao-list li:last-child { border-bottom: none; padding-bottom: 2px; }
+.yao-list li:first-child { padding-top: 2px; }
+.y-lb {
+  flex: none; width: 3.1em;
+  color: var(--cyan);
+  font-family: ui-monospace, Consolas, "Microsoft YaHei", monospace;
+  font-size: 13px; letter-spacing: 0.5px; padding-top: 2px;
+}
+.y-tx { flex: 1; }
+.yao-list li.extra .y-lb { color: var(--muted-2); }
+.yao-list li.extra .y-tx { color: var(--text-2); }
+
+.pager { display: flex; gap: 10px; align-items: center; margin: 18px 0 6px; }
+.pager .btn { flex: none; }
+.pager .btn.mid { margin: 0 auto; }
+.pager .btn em { font-style: normal; color: var(--muted-3); font-size: 11.5px; font-family: ui-monospace, Consolas, monospace; }
+.pager .btn:hover em { color: inherit; }
+
+.kbd-tip {
+  text-align: center; margin: 14px 0 0;
+  font-size: 11.5px; color: var(--muted-3);
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+@media (max-width: 640px) {
+  .gua-grid { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+  .gua-big { font-size: 76px; }
+  .gua-title { font-size: 23px; letter-spacing: 7px; text-indent: 7px; }
+  .gua-sec { padding: 13px 13px 15px; }
+  .gua-ci { font-size: 14.5px; }
+  .yao-list li { font-size: 13.5px; gap: 10px; }
+  .pager { flex-wrap: wrap; }
+  .pager .btn.mid { margin: 0; }
+}
