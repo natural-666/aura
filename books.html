@@ -67,7 +67,7 @@
   </div>
 
   <div class="stat-strip">
-    <span>收录 <b>0</b> 本</span>
+    <span>收录 <b id="bookCount">0</b> 本</span>
     <span>笔记 <b>0</b> 篇</span>
     <span>在读 <b>0</b> 本</span>
     <span class="mono" style="margin-left:auto;color:var(--muted)">按加入时间排序</span>
@@ -83,17 +83,18 @@
     </div>
   </div>
 
-  <div class="pgrid">
-    <div class="empty-state" style="grid-column:1/-1">
-      <div class="empty-state-ico">📚</div>
-      <h2 class="empty-state-title">书架还是空的</h2>
-      <p>这里会放系统、内核、算法与底层技术相关的书，以及读完之后整理的笔记。目前还没有收录第一本。</p>
-      <div class="es-actions">
-        <a class="btn solid" href="latest.html">先看文章</a>
-        <a class="btn" href="projects.html">看项目</a>
-      </div>
-      <div class="es-note">BOOKS · 0</div>
+  <!-- 书籍列表由 assets/books.js 读取 books/ 目录自动生成 -->
+  <div class="pgrid" id="bookShelf"></div>
+
+  <div class="empty-state" id="bookEmpty">
+    <div class="empty-state-ico">📚</div>
+    <h2 class="empty-state-title">书架还是空的</h2>
+    <p>把 .txt 文件放进仓库的 books 文件夹，这里就会自动列出来。目前还没有收录第一本。</p>
+    <div class="es-actions">
+      <a class="btn solid" href="latest.html">先看文章</a>
+      <a class="btn" href="projects.html">看项目</a>
     </div>
+    <div class="es-note">BOOKS · 0</div>
   </div>
 
   <div class="sec-head" style="margin-top:34px">
@@ -147,5 +148,6 @@
 </footer>
 
 <script src="assets/app.js"></script>
+<script src="assets/books.js"></script>
 </body>
 </html>
